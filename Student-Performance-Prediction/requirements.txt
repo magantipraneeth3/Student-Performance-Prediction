@@ -1,0 +1,10 @@
+cat > requirements.txt <<'EOF'
+Flask
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+seaborn
+gunicorn
+EOF
