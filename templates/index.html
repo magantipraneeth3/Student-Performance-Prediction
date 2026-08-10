@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Prediction</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            margin-top: 6px;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            text-align: center;
+            background: #eef6ff;
+            border-radius: 10px;
+        }
+
+        .result h2 {
+            margin-bottom: 10px;
+        }
+
+        .grade {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 800px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Student Performance Prediction</h1>
+
+        <p>
+            Machine Learning based Final Grade Prediction
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <form action="/predict"
+              method="POST">
+
+
+            <!-- ================================= -->
+            <!-- PERSONAL INFORMATION -->
+            <!-- ================================= -->
+
+            <h2 class="section-title">
+                Personal Information
+            </h2>
+
+            <div class="grid">
+
+                <div>
+                    <label>School</label>
+
+                    <select name="school">
+                        <option value="GP">GP</option>
+                        <option value="MS">MS</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Gender</label>
+
+                    <select name="sex">
+                        <option value="F">Female</option>
+                        <option value="M">Male</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Age</label>
+
+                    <input type="number"
+                           name="age"
+                           value="17"
+                           min="15"
+                           max="22"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Address</label>
+
+                    <select name="address">
+                        <option value="U">
+                            Urban
+                        </option>
+
+                        <option value="R">
+                            Rural
+                        </option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Family Size</label>
+
+                    <select name="famsize">
+                        <option value="GT3">
+                            Greater than 3
+                        </option>
+
+                        <option value="LE3">
+                            3 or less
+                        </option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Parent Status</label>
+
+                    <select name="Pstatus">
+                        <option value="T">
+                            Together
+                        </option>
+
+                        <option value="A">
+                            Apart
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- EDUCATION -->
+            <!-- ================================= -->
+
+            <h2 class="section-title">
+                Education & Family
+            </h2>
+
+            <div class="grid">
+
+                <div>
+                    <label>Mother Education</label>
+
+                    <input type="number"
+                           name="Medu"
+                           value="3"
+                           min="0"
+                           max="4"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Father Education</label>
+
+                    <input type="number"
+                           name="Fedu"
+                           value="3"
+                           min="0"
+                           max="4"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Mother Job</label>
+
+                    <select name="Mjob">
+
+                        <option value="teacher">
+                            Teacher
+                        </option>
+
+                        <option value="health">
+                            Health
+                        </option>
+
+                        <option value="services">
+                            Services
+                        </option>
+
+                        <option value="at_home">
+                            At Home
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Father Job</label>
+
+                    <select name="Fjob">
+
+                        <option value="teacher">
+                            Teacher
+                        </option>
+
+                        <option value="health">
+                            Health
+                        </option>
+
+                        <option value="services">
+                            Services
+                        </option>
+
+                        <option value="at_home">
+                            At Home
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Guardian</label>
+
+                    <select name="guardian">
+
+                        <option value="mother">
+                            Mother
+                        </option>
+
+                        <option value="father">
+                            Father
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Reason for School Choice</label>
+
+                    <select name="reason">
+
+                        <option value="course">
+                            Course
+                        </option>
+
+                        <option value="home">
+                            Home
+                        </option>
+
+                        <option value="reputation">
+                            Reputation
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- ACADEMIC INFORMATION -->
+            <!-- ================================= -->
+
+            <h2 class="section-title">
+                Academic Information
+            </h2>
+
+            <div class="grid">
+
+                <div>
+                    <label>Travel Time</label>
+
+                    <input type="number"
+                           name="traveltime"
+                           value="2"
+                           min="1"
+                           max="4"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Study Time</label>
+
+                    <input type="number"
+                           name="studytime"
+                           value="2"
+                           min="1"
+                           max="4"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Previous Failures</label>
+
+                    <input type="number"
+                           name="failures"
+                           value="0"
+                           min="0"
+                           max="4"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Absences</label>
+
+                    <input type="number"
+                           name="absences"
+                           value="4"
+                           min="0"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>First Period Grade (G1)</label>
+
+                    <input type="number"
+                           name="G1"
+                           value="12"
+                           min="0"
+                           max="20"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Second Period Grade (G2)</label>
+
+                    <input type="number"
+                           name="G2"
+                           value="13"
+                           min="0"
+                           max="20"
+                           required>
+                </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- SUPPORT & ACTIVITIES -->
+            <!-- ================================= -->
+
+            <h2 class="section-title">
+                Student Support & Activities
+            </h2>
+
+            <div class="grid">
+
+                <div>
+                    <label>School Support</label>
+
+                    <select name="schoolsup">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Family Support</label>
+
+                    <select name="famsup">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Paid Classes</label>
+
+                    <select name="paid">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Activities</label>
+
+                    <select name="activities">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Nursery Education</label>
+
+                    <select name="nursery">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Higher Education Goal</label>
+
+                    <select name="higher">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Internet Access</label>
+
+                    <select name="internet">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Romantic Relationship</label>
+
+                    <select name="romantic">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- LIFESTYLE -->
+            <!-- ================================= -->
+
+            <h2 class="section-title">
+                Lifestyle
+            </h2>
+
+            <div class="grid">
+
+                <div>
+                    <label>Family Relationship Quality</label>
+
+                    <input type="number"
+                           name="famrel"
+                           value="4"
+                           min="1"
+                           max="5"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Free Time</label>
+
+                    <input type="number"
+                           name="freetime"
+                           value="3"
+                           min="1"
+                           max="5"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Going Out</label>
+
+                    <input type="number"
+                           name="goout"
+                           value="3"
+                           min="1"
+                           max="5"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Workday Alcohol Consumption</label>
+
+                    <input type="number"
+                           name="Dalc"
+                           value="1"
+                           min="1"
+                           max="5"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Weekend Alcohol Consumption</label>
+
+                    <input type="number"
+                           name="Walc"
+                           value="1"
+                           min="1"
+                           max="5"
+                           required>
+                </div>
+
+
+                <div>
+                    <label>Health</label>
+
+                    <input type="number"
+                           name="health"
+                           value="3"
+                           min="1"
+                           max="5"
+                           required>
+                </div>
+
+            </div>
+
+
+            <div class="button-container">
+
+                <button type="submit">
+                    Predict Final Grade
+                </button>
+
+            </div>
+
+        </form>
+
+
+        {% if prediction is defined %}
+
+        <div class="result">
+
+            <h2>Prediction Result</h2>
+
+            <div class="grade">
+                {{ prediction }}
+            </div>
+
+            <p>
+                Predicted Final Grade (G3)
+            </p>
+
+            <h3>
+                Performance: {{ performance }}
+            </h3>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if error %}
+
+        <div class="error">
+
+            <strong>Error:</strong>
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
